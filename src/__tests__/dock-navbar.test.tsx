@@ -10,7 +10,7 @@ describe('DockNavbar', () => {
     document.documentElement.classList.remove('dark');
   });
 
-  it('renders in-page navigation, GitHub, LinkedIn, Email, and Theme Toggle without Blog/X/PeerList', () => {
+  it('renders Home, Blog, Projects, Certifications, GitHub, LinkedIn, Email, and Theme Toggle without X/PeerList', () => {
     render(
       <ThemeProvider>
         <DockNavbar />
@@ -18,6 +18,7 @@ describe('DockNavbar', () => {
     );
     expect(screen.getByRole('navigation', { name: /Primary/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '#hero');
+    expect(screen.getByRole('link', { name: 'Blog' })).toHaveAttribute('href', '#/blog');
     expect(screen.getByRole('link', { name: 'Projects' })).toHaveAttribute(
       'href',
       '#projects'
@@ -40,7 +41,23 @@ describe('DockNavbar', () => {
     expect(email).toHaveAttribute('href', 'mailto:gededeus@gmail.com');
     expect(email).not.toHaveAttribute('target', '_blank');
 
-    expect(screen.queryByRole('link', { name: /Blog|Twitter|X|PeerList/i })).toBeNull();
+    expect(screen.queryByRole('link', { name: /Twitter|X|PeerList/i })).toBeNull();
+  });
+
+  it('marks Blog as current page when activeView is blog or post', () => {
+    render(
+      <ThemeProvider>
+        <DockNavbar activeView="blog" />
+      </ThemeProvider>
+    );
+    expect(screen.getByRole('link', { name: 'Blog' })).toHaveAttribute(
+      'aria-current',
+      'page'
+    );
+    expect(screen.getByRole('link', { name: 'Home' })).not.toHaveAttribute(
+      'aria-current',
+      'page'
+    );
   });
 
   it('toggles between Dawn (light) and Nebula (dark) theme when clicking the theme button', async () => {

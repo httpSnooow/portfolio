@@ -14,7 +14,8 @@ describe('DATA integrity & privacy', () => {
     expect(serialized).not.toMatch(
       /tel:|whatsapp|\(\d{2}\)\s?\d{4,5}[-\s]?\d{4}|\+\d{1,3}\s?\(?\d{2}\)?\s?\d{4,5}[-\s]?\d{4}/i
     );
-    expect(serialized).not.toMatch(/Bhide|Sikandar|PeerList|Twitter|\/blog/i);
+    expect(serialized).not.toMatch(/Bhide|Sikandar|PeerList|Twitter/i);
+    expect(DATA.navbar.map((item) => item.href)).toContain('#/blog');
   });
 
   it('captures Visagio experience with all 4 quantified bullets and UEG without invented start year', () => {

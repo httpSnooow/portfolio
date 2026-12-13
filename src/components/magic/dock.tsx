@@ -87,7 +87,7 @@ export function Dock({
           magnificationEnabled ? () => mouseX.set(Infinity) : undefined
         }
         className={cn(
-          'mx-auto flex h-14 items-center gap-1 rounded-full border border-border bg-card/85 px-2 shadow-lg backdrop-blur-md',
+          'mx-auto flex h-14 items-center gap-0.5 rounded-full border border-border bg-card/85 px-1.5 shadow-lg backdrop-blur-md sm:gap-1 sm:px-2',
           className
         )}
       >
@@ -133,7 +133,7 @@ export function DockIcon({ className, children }: DockIconProps) {
       <div
         ref={ref}
         className={cn(
-          'flex size-10 shrink-0 items-center justify-center rounded-full',
+          'flex size-9 shrink-0 items-center justify-center rounded-full sm:size-10',
           className
         )}
       >

@@ -6,7 +6,7 @@ export type ProjectBannerKey =
   | 'java-framework-orm'
   | 'java-multithread-chat-socket';
 
-export type NavIconKey = 'home' | 'projects' | 'certifications';
+export type NavIconKey = 'home' | 'blog' | 'projects' | 'certifications';
 
 export type SocialKey = 'github' | 'linkedin' | 'email';
 
@@ -275,6 +275,7 @@ export const DATA: ResumeData = {
   ],
   navbar: [
     { href: '#hero', icon: 'home', label: 'Home' },
+    { href: '#/blog', icon: 'blog', label: 'Blog' },
     { href: '#projects', icon: 'projects', label: 'Projects' },
     { href: '#certifications', icon: 'certifications', label: 'Certifications' },
   ],

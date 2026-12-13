@@ -1,9 +1,10 @@
-import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MotionConfig } from 'motion/react';
 import { ThemeProvider } from '@/lib/theme';
 import { App } from '@/App';
+import { BLOG_POSTS } from '@/data/blog';
 
 function renderApp() {
   return render(
@@ -16,7 +17,11 @@ function renderApp() {
 }
 
 describe('Portfolio App integration', () => {
-  it('renders all 8 sections in order with accessible landmarks and zero privacy/template leaks', () => {
+  beforeEach(() => {
+    window.location.hash = '';
+  });
+
+  it('renders all 9 home sections in order with accessible landmarks and zero privacy/template leaks', () => {
     const { container } = renderApp();
     const sectionIds = Array.from(container.querySelectorAll('main > section')).map(
       (s) => s.id
@@ -29,6 +34,7 @@ describe('Portfolio App integration', () => {
       'skills',
       'projects',
       'certifications',
+      'blog',
       'contact',
     ]);
 
@@ -43,7 +49,7 @@ describe('Portfolio App integration', () => {
     expect(document.body.textContent).not.toMatch(/Bhide|Sikandar|Hackathons/i);
   });
 
-  it('displays Visagio expanded by default, all 4 projects, and interactive 7 security labs', async () => {
+  it('displays Visagio expanded by default, all 4 projects, featured blog cards, and interactive 7 security labs', async () => {
     const user = userEvent.setup();
     renderApp();
 
@@ -53,12 +59,53 @@ describe('Portfolio App integration', () => {
     expect(screen.getByText('Bird Tracker Monorepo')).toBeInTheDocument();
     expect(screen.getByText('Java Framework ORM (MOR)')).toBeInTheDocument();
     expect(screen.getByText('Multithread TCP Chat')).toBeInTheDocument();
+    expect(screen.getByText(BLOG_POSTS[0].title)).toBeInTheDocument();
+    expect(screen.getByText(BLOG_POSTS[1].title)).toBeInTheDocument();
 
     const labsBtn = screen.getByRole('button', { name: /7 Hands-on Security Labs/i });
     expect(labsBtn).toHaveAttribute('aria-expanded', 'false');
     await user.click(labsBtn);
     expect(labsBtn).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByRole('link', { name: /sql-filters/i })).toBeInTheDocument();
+  });
+
+  it('navigates between Home, Blog index, and individual Blog post views via hash routing', () => {
+    renderApp();
+    expect(
+      screen.getByRole('heading', { level: 1, name: /Hi, I'm Guilherme/i })
+    ).toBeInTheDocument();
+
+    act(() => {
+      window.location.hash = '#/blog';
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: /^Blog$/i })
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Blog' })).toHaveAttribute(
+      'aria-current',
+      'page'
+    );
+
+    const firstPost = BLOG_POSTS[0];
+    act(() => {
+      window.location.hash = `#/blog/${firstPost.slug}`;
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: firstPost.title })
+    ).toBeInTheDocument();
+
+    act(() => {
+      window.location.hash = '#hero';
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: /Hi, I'm Guilherme/i })
+    ).toBeInTheDocument();
   });
 
   it('ensures every target="_blank" link includes rel="noopener noreferrer"', () => {
@@ -73,7 +120,7 @@ describe('Portfolio App integration', () => {
 
   it('keeps below-the-fold section reveal delays snappy (<= 0.15s) for anchor navigation', () => {
     const { container } = renderApp();
-    for (const id of ['projects', 'certifications', 'contact']) {
+    for (const id of ['projects', 'certifications', 'blog', 'contact']) {
       const section = container.querySelector(`section#${id}`);
       const firstReveal = section?.querySelector('[data-blur-delay]');
       expect(firstReveal).not.toBeNull();

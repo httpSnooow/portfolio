@@ -1,13 +1,21 @@
-import { Award, Code2, Home, Mail, Moon, Sun } from 'lucide-react';
+import { Award, Code2, Home, Mail, Moon, Notebook, Sun } from 'lucide-react';
 import { DATA, type NavIconKey, type SocialKey } from '@/data/resume';
+import type { AppRoute } from '@/lib/router';
 import { Dock, DockIcon } from '@/components/magic/dock';
 import { Tooltip } from '@/components/ui/tooltip';
 import { useTheme } from '@/lib/theme';
+import { cn } from '@/lib/utils';
+
+export interface DockNavbarProps {
+  activeView?: AppRoute['view'];
+}
 
 function NavGlyph({ icon }: { icon: NavIconKey }) {
   switch (icon) {
     case 'home':
       return <Home aria-hidden="true" className="size-[18px]" strokeWidth={1.7} />;
+    case 'blog':
+      return <Notebook aria-hidden="true" className="size-[18px]" strokeWidth={1.7} />;
     case 'projects':
       return <Code2 aria-hidden="true" className="size-[18px]" strokeWidth={1.7} />;
     case 'certifications':
@@ -35,12 +43,14 @@ function SocialGlyph({ socialKey }: { socialKey: SocialKey }) {
 }
 
 const iconButtonClass =
-  'flex size-full items-center justify-center rounded-full text-foreground transition-colors hover:bg-surface hover:text-accent-iris';
+  'relative flex size-full items-center justify-center rounded-full text-foreground transition-colors hover:bg-surface hover:text-accent-iris';
 
-export function DockNavbar() {
+export function DockNavbar({ activeView = 'home' }: DockNavbarProps) {
   const { theme, toggleTheme } = useTheme();
   const nextThemeLabel =
     theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+
+  const isBlogActive = activeView === 'blog' || activeView === 'post';
 
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 mx-auto mb-4 flex h-14 origin-bottom">
@@ -53,19 +63,35 @@ export function DockNavbar() {
         className="pointer-events-auto relative z-50 mx-auto flex h-full items-center"
       >
         <Dock>
-          {DATA.navbar.map((item) => (
-            <DockIcon key={item.href}>
-              <Tooltip label={item.label}>
-                <a
-                  href={item.href}
-                  aria-label={item.label}
-                  className={iconButtonClass}
-                >
-                  <NavGlyph icon={item.icon} />
-                </a>
-              </Tooltip>
-            </DockIcon>
-          ))}
+          {DATA.navbar.map((item) => {
+            const isCurrent =
+              (item.icon === 'home' && activeView === 'home') ||
+              (item.icon === 'blog' && isBlogActive);
+
+            return (
+              <DockIcon key={item.href}>
+                <Tooltip label={item.label}>
+                  <a
+                    href={item.href}
+                    aria-label={item.label}
+                    aria-current={isCurrent ? 'page' : undefined}
+                    className={cn(
+                      iconButtonClass,
+                      isCurrent && 'bg-surface/90 text-accent-iris'
+                    )}
+                  >
+                    <NavGlyph icon={item.icon} />
+                    {isCurrent ? (
+                      <span
+                        aria-hidden="true"
+                        className="absolute bottom-1 size-1 rounded-full bg-accent-iris"
+                      />
+                    ) : null}
+                  </a>
+                </Tooltip>
+              </DockIcon>
+            );
+          })}
 
           <span
             aria-hidden="true"
