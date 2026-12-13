@@ -90,6 +90,12 @@ describe('DATA integrity & privacy', () => {
     expect(css).toContain('.hero-cursor');
     expect(css).toContain('.hero-sheen-divider');
     expect(css).toMatch(
+      /@keyframes\s+hero-cursor-blink\s*\{\s*0%,\s*100%\s*\{\s*opacity:\s*1;\s*\}\s*50%\s*\{\s*opacity:\s*0\.12;\s*\}\s*\}/
+    );
+    expect(css).toMatch(
+      /\.hero-cursor\s*\{\s*animation:\s*hero-cursor-blink\s+1\.15s\s+steps\(2,\s*end\)\s+infinite;\s*\}/
+    );
+    expect(css).toMatch(
       /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*\.hero-cursor[\s\S]*animation:\s*none/
     );
   });

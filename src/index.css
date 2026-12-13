@@ -128,17 +128,16 @@
 
 @keyframes hero-cursor-blink {
   0%,
-  49% {
+  100% {
     opacity: 1;
   }
-  50%,
-  100% {
+  50% {
     opacity: 0.12;
   }
 }
 
 .hero-cursor {
-  animation: hero-cursor-blink 1.15s steps(2, start) infinite;
+  animation: hero-cursor-blink 1.15s steps(2, end) infinite;
 }
 
 .hero-sheen-divider {
