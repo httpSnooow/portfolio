@@ -12,15 +12,15 @@ export function BrandEmblem({ emblem, className }: BrandEmblemProps) {
   switch (emblem) {
     case 'visagio':
       return (
-        <svg viewBox="0 0 32 32" className={baseClass} aria-hidden="true" fill="none">
+        <svg viewBox="-36 -34.5 396 396" className={baseClass} aria-hidden="true" fill="none">
           <path
-            d="M7 8.5L16 24.5L25 8.5"
-            stroke="var(--accent-iris)"
-            strokeWidth="2.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+            d="M44.1579 1.48615H37.1521C16.5592 1.48615 0 18.0454 0 38.426V288.3C0 308.893 16.5592 325.453 36.9398 325.453H43.9456C91.5003 301.463 115.49 232.466 115.702 163.469C115.702 94.4726 91.5003 25.4758 43.9456 1.48615H44.1579Z"
+            fill="var(--brand-visagio)"
           />
-          <circle cx="16" cy="9.5" r="2.2" fill="var(--accent-foam)" />
+          <path
+            d="M107.635 1.48615C168.352 35.6661 229.282 88.1036 289.999 163.469C229.282 238.835 168.352 291.273 107.635 325.453H287.027C307.407 325.453 323.966 308.893 323.966 288.513V38.426C323.966 18.0454 307.407 1.48615 287.027 1.48615H107.635Z"
+            fill="var(--brand-visagio)"
+          />
         </svg>
       );
 

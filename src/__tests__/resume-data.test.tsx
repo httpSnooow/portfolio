@@ -121,4 +121,23 @@ describe('Local SVG artwork components', () => {
       expect(container.querySelector('img')).toBeNull();
     }
   });
+
+  it('renders the official Grupo Visagio two-part brand mark with light and dark CSS tokens', () => {
+    const { container } = render(<BrandEmblem emblem="visagio" />);
+    const svg = container.querySelector('svg');
+    expect(svg).not.toBeNull();
+    expect(svg).toHaveAttribute('aria-hidden', 'true');
+
+    const paths = Array.from(container.querySelectorAll('svg path'));
+    expect(paths).toHaveLength(2);
+    expect(container.querySelector('svg circle')).toBeNull();
+    for (const pathEl of paths) {
+      expect(pathEl).toHaveAttribute('fill', 'var(--brand-visagio)');
+      expect(pathEl.getAttribute('d')).not.toBe('M7 8.5L16 24.5L25 8.5');
+    }
+
+    const css = fs.readFileSync(path.resolve(process.cwd(), 'src/index.css'), 'utf-8');
+    expect(css).toMatch(/:root\s*\{[\s\S]*--brand-visagio:\s*#00363d;/);
+    expect(css).toMatch(/\.dark\s*\{[\s\S]*--brand-visagio:\s*#a9fdac;/);
+  });
 });

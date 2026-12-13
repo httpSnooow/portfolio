@@ -32,6 +32,7 @@
   --ascii-border: rgba(196, 167, 231, 0.22);
   --ascii-caption: rgba(224, 222, 244, 0.78);
   --ascii-caption-bg: rgba(17, 15, 24, 0.68);
+  --brand-visagio: #00363d;
 }
 
 /* Rosé Pine Nebula (Dark) */
@@ -64,6 +65,7 @@
   --ascii-border: rgba(196, 167, 231, 0.18);
   --ascii-caption: rgba(224, 222, 244, 0.78);
   --ascii-caption-bg: rgba(14, 12, 20, 0.72);
+  --brand-visagio: #a9fdac;
 }
 
 @theme inline {
