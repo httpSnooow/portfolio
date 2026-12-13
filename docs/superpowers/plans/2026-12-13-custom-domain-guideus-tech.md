@@ -133,14 +133,16 @@ git commit -m "chore(seo): add guideus.tech canonical metadata, robots.txt, and 
 - Consumes: Task 1 pushed to `origin/main` + external DNS records configured by Guilherme (`guideus.tech` `A` → `185.199.108-111.153`, optional `AAAA` → `2606:50c0:8000-8003::153`, `www.guideus.tech` `CNAME` → `httpsnooow.github.io`).
 - Produces: Live `https://guideus.tech/` with enforced HTTPS and `www.guideus.tech` redirect.
 
-- [ ] **Step 1: Verify external DNS propagation before touching GitHub Pages**
+- [ ] **Step 1: Verify external DNS propagation and GitHub domain verification (`TXT`) before touching GitHub Pages**
 
 Run:
 ```powershell
 Resolve-DnsName -Name guideus.tech -Type A
+Resolve-DnsName -Name guideus.tech -Type AAAA -ErrorAction SilentlyContinue
 Resolve-DnsName -Name www.guideus.tech -Type CNAME
+Resolve-DnsName -Name _github-pages-challenge-httpSnooow.guideus.tech -Type TXT -ErrorAction SilentlyContinue
 ```
-Expected: `guideus.tech` resolves to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www.guideus.tech` resolves to `httpsnooow.github.io`.
+Expected: `guideus.tech` resolves to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (plus optional `2606:50c0:8000-8003::153` for IPv6); `www.guideus.tech` resolves to `httpsnooow.github.io`; `_github-pages-challenge-httpSnooow.guideus.tech` `TXT` exists and is verified in GitHub Account Settings → Pages (or explicitly confirmed skipped by Guilherme).
 **Gate:** If DNS has not propagated yet, STOP and wait for Guilherme to finish DNS setup before running Steps 3–4.
 
 - [ ] **Step 2: Push `main` and confirm GitHub Actions deploy passes**
@@ -161,11 +163,15 @@ Expected: `cname` is `"guideus.tech"` and `html_url` is `"https://guideus.tech/"
 
 Run:
 ```powershell
-(Invoke-WebRequest -Uri https://guideus.tech/ -UseBasicParsing).StatusCode
+$homeRes = Invoke-WebRequest -Uri https://guideus.tech/ -UseBasicParsing
+$homeRes.StatusCode
+$homeRes.Content -match '<link rel="canonical" href="https://guideus\.tech/" />'
 (Invoke-WebRequest -Uri https://guideus.tech/robots.txt -UseBasicParsing).Content
 (Invoke-WebRequest -Uri https://guideus.tech/sitemap.xml -UseBasicParsing).Content
+$wwwRes = Invoke-WebRequest -Uri https://www.guideus.tech/ -MaximumRedirection 0 -SkipHttpErrorCheck -UseBasicParsing
+[PSCustomObject]@{ Status = $wwwRes.StatusCode; Location = $wwwRes.Headers.Location }
 ```
-Expected: HTTP 200 on all three; homepage HTML contains `<link rel="canonical" href="https://guideus.tech/" />`; `https://www.guideus.tech/` redirects to `https://guideus.tech/`.
+Expected: HTTP 200 on apex, `robots.txt`, and `sitemap.xml`; homepage HTML contains `<link rel="canonical" href="https://guideus.tech/" />`; `https://www.guideus.tech/` returns 301/308 with `Location: https://guideus.tech/`.
 
 - [ ] **Step 5: Optional — Update GitHub profile `blog` URL (only if Guilherme confirms)**
 
