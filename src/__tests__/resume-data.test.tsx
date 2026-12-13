@@ -83,7 +83,7 @@ describe('DATA integrity & privacy', () => {
     expect(openingText).not.toMatch(/\p{Extended_Pictographic}/u);
   });
 
-  it('declares non-breaking hero ricing CSS tokens and reduced-motion cursor guard in index.css', () => {
+  it('declares non-breaking hero ricing CSS tokens and crisp 2-state terminal cursor blink in index.css', () => {
     const css = fs.readFileSync(path.resolve(process.cwd(), 'src/index.css'), 'utf-8');
     expect(css).toContain('--accent-nebula-rose: #bea3c7;');
     expect(css).toContain('--accent-pine: #31748f;');
@@ -93,9 +93,9 @@ describe('DATA integrity & privacy', () => {
       /@keyframes\s+hero-cursor-blink\s*\{\s*0%,\s*100%\s*\{\s*opacity:\s*1;\s*\}\s*50%\s*\{\s*opacity:\s*0\.12;\s*\}\s*\}/
     );
     expect(css).toMatch(
-      /\.hero-cursor\s*\{\s*animation:\s*hero-cursor-blink\s+1\.15s\s+steps\(2,\s*end\)\s+infinite;\s*\}/
+      /\.hero-cursor\s*\{\s*animation:\s*hero-cursor-blink\s+1\.15s\s+steps\(1,\s*end\)\s+infinite;\s*\}/
     );
-    expect(css).toMatch(
+    expect(css).not.toMatch(
       /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*\.hero-cursor[\s\S]*animation:\s*none/
     );
   });

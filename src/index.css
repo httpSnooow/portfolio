@@ -137,17 +137,10 @@
 }
 
 .hero-cursor {
-  animation: hero-cursor-blink 1.15s steps(2, end) infinite;
+  animation: hero-cursor-blink 1.15s steps(1, end) infinite;
 }
 
 .hero-sheen-divider {
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--hero-sheen), transparent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-cursor {
-    animation: none;
-    opacity: 1;
-  }
 }
