@@ -2,7 +2,7 @@
      Hero — Terminal Dossier (Rosé Pine × Nebula / Dawn)
      ═══════════════════════════════════════════════════════════════════ -->
 <p align="center">
-  <a href="https://httpsnooow.github.io/portfolio/">
+  <a href="https://guideus.tech/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
@@ -18,8 +18,8 @@ Personal developer portfolio and technical blog built with **React 19**, **TypeS
 Continuously verified and deployed to **GitHub Pages** on every push to `main` via GitHub Actions (`test`, `lint`, `typecheck`, `build`).
 
 <p align="left">
-  <a href="https://httpsnooow.github.io/portfolio/">
-    <img src="https://img.shields.io/badge/Live-httpsnooow.github.io%2Fportfolio-1a1720?style=flat-square&logo=githubpages&logoColor=0c0b0f&labelColor=9ccfd8" alt="Live Portfolio on GitHub Pages" />
+  <a href="https://guideus.tech/">
+    <img src="https://img.shields.io/badge/Live-guideus.tech-1a1720?style=flat-square&logo=githubpages&logoColor=0c0b0f&labelColor=9ccfd8" alt="Live Portfolio on GitHub Pages" />
   </a>
   <a href="https://github.com/httpSnooow/portfolio/actions/workflows/deploy.yml">
     <img src="https://img.shields.io/badge/CI%2FCD-GitHub_Pages-1a1720?style=flat-square&logo=githubactions&logoColor=0c0b0f&labelColor=c4a7e7" alt="GitHub Pages CI/CD Workflow" />
@@ -147,7 +147,7 @@ pnpm dev
 </p>
 
 <p align="center">
-  <a href="https://httpsnooow.github.io/portfolio/">
+  <a href="https://guideus.tech/">
     <img src="https://img.shields.io/badge/Portfolio-Live_Site-1a1720?style=flat-square&logo=githubpages&logoColor=0c0b0f&labelColor=f6c177" alt="Live Portfolio" />
   </a>
   <a href="https://github.com/httpSnooow">
