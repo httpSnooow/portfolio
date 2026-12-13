@@ -1,0 +1,84 @@
+import { describe, expect, it } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MotionConfig } from 'motion/react';
+import { ThemeProvider } from '@/lib/theme';
+import { App } from '@/App';
+
+function renderApp() {
+  return render(
+    <MotionConfig reducedMotion="user">
+      <ThemeProvider>
+        <App />
+      </ThemeProvider>
+    </MotionConfig>
+  );
+}
+
+describe('Portfolio App integration', () => {
+  it('renders all 8 sections in order with accessible landmarks and zero privacy/template leaks', () => {
+    const { container } = renderApp();
+    const sectionIds = Array.from(container.querySelectorAll('main > section')).map(
+      (s) => s.id
+    );
+    expect(sectionIds).toEqual([
+      'hero',
+      'about',
+      'work',
+      'education',
+      'skills',
+      'projects',
+      'certifications',
+      'contact',
+    ]);
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: /Hi, I'm Guilherme/i })
+    ).toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: /Primary/i })).toBeInTheDocument();
+    expect(container.querySelector('a[href^="tel:"]')).toBeNull();
+    expect(document.body.textContent).not.toMatch(
+      /\(\d{2}\)\s?\d{4,5}[-\s]?\d{4}|\+\d{1,3}\s?\(?\d{2}\)?\s?\d{4,5}[-\s]?\d{4}|\b\d{8,11}\b/
+    );
+    expect(document.body.textContent).not.toMatch(/Bhide|Sikandar|Hackathons/i);
+  });
+
+  it('displays Visagio expanded by default, all 4 projects, and interactive 7 security labs', async () => {
+    const user = userEvent.setup();
+    renderApp();
+
+    expect(screen.getByText(/98%\+/i)).toBeInTheDocument();
+    expect(screen.getByText(/Expected Dec 2027/i)).toBeInTheDocument();
+    expect(screen.getByText('Chess Multiplayer API')).toBeInTheDocument();
+    expect(screen.getByText('Bird Tracker Monorepo')).toBeInTheDocument();
+    expect(screen.getByText('Java Framework ORM (MOR)')).toBeInTheDocument();
+    expect(screen.getByText('Multithread TCP Chat')).toBeInTheDocument();
+
+    const labsBtn = screen.getByRole('button', { name: /7 Hands-on Security Labs/i });
+    expect(labsBtn).toHaveAttribute('aria-expanded', 'false');
+    await user.click(labsBtn);
+    expect(labsBtn).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('link', { name: /sql-filters/i })).toBeInTheDocument();
+  });
+
+  it('ensures every target="_blank" link includes rel="noopener noreferrer"', () => {
+    const { container } = renderApp();
+    const blankLinks = Array.from(container.querySelectorAll('a[target="_blank"]'));
+    expect(blankLinks.length).toBeGreaterThan(0);
+    for (const link of blankLinks) {
+      expect(link.getAttribute('rel')).toContain('noopener');
+      expect(link.getAttribute('rel')).toContain('noreferrer');
+    }
+  });
+
+  it('keeps below-the-fold section reveal delays snappy (<= 0.15s) for anchor navigation', () => {
+    const { container } = renderApp();
+    for (const id of ['projects', 'certifications', 'contact']) {
+      const section = container.querySelector(`section#${id}`);
+      const firstReveal = section?.querySelector('[data-blur-delay]');
+      expect(firstReveal).not.toBeNull();
+      const delay = Number(firstReveal?.getAttribute('data-blur-delay'));
+      expect(delay).toBeLessThanOrEqual(0.15);
+    }
+  });
+});
