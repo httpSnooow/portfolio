@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://guideus.tech/sitemap.xml
