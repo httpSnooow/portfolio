@@ -128,4 +128,29 @@ describe('Portfolio App integration', () => {
       expect(delay).toBeLessThanOrEqual(0.15);
     }
   });
+
+  it('renders the ricing hero opening with zero emojis, sheen-divided about, and live Nebula/Dawn theme sync', async () => {
+    const user = userEvent.setup();
+    window.localStorage.setItem('portfolio-theme', 'dark');
+    try {
+      const { container } = renderApp();
+
+      const hero = container.querySelector('section#hero');
+      const about = container.querySelector('section#about');
+      expect(hero).not.toBeNull();
+      expect(about).not.toBeNull();
+      expect(`${hero?.textContent ?? ''} ${about?.textContent ?? ''}`).not.toMatch(
+        /\p{Extended_Pictographic}/u
+      );
+
+      expect(about?.querySelector('.hero-sheen-divider')).not.toBeNull();
+      expect(about?.textContent).toContain('~/about.md');
+      expect(screen.getByText('rose-pine · nebula')).toBeInTheDocument();
+
+      await user.click(screen.getByRole('button', { name: /Switch to light theme/i }));
+      expect(screen.getByText('rose-pine · dawn')).toBeInTheDocument();
+    } finally {
+      window.localStorage.clear();
+    }
+  });
 });

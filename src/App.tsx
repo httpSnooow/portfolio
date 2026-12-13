@@ -3,9 +3,9 @@ import { ArrowRight } from 'lucide-react';
 import { DATA } from '@/data/resume';
 import { getFeaturedPosts, getPostBySlug } from '@/data/blog';
 import { BLOG_INDEX_HREF, useHashRoute } from '@/lib/router';
-import { Avatar } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { BlurFade } from '@/components/magic/blur-fade';
+import { HeroSection } from '@/components/portfolio/hero-section';
 import { ResumeCard } from '@/components/portfolio/resume-card';
 import { ProjectCard } from '@/components/portfolio/project-card';
 import { CertificationItem } from '@/components/portfolio/certification-item';
@@ -70,38 +70,24 @@ export function App() {
           ) : (
             <>
               {/* 1. Hero */}
-              <section id="hero" className="scroll-mt-16">
-                <div className="mx-auto w-full space-y-6">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex flex-1 flex-col space-y-2">
-                      <BlurFade delay={BLUR_FADE_DELAY} yOffset={8}>
-                        <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
-                          {DATA.greeting}
-                        </h1>
-                      </BlurFade>
-                      <BlurFade delay={BLUR_FADE_DELAY * 2}>
-                        <p className="max-w-[540px] text-pretty text-sm text-muted-foreground sm:text-base md:text-lg">
-                          {DATA.tagline}
-                        </p>
-                      </BlurFade>
-                    </div>
-
-                    <BlurFade delay={BLUR_FADE_DELAY}>
-                      <Avatar
-                        src={DATA.avatarUrl}
-                        alt={DATA.name}
-                        fallback={DATA.initials}
-                        className="size-24 border-border shadow-xs sm:size-28"
-                      />
-                    </BlurFade>
-                  </div>
-                </div>
-              </section>
+              <HeroSection blurFadeDelay={BLUR_FADE_DELAY} />
 
               {/* 2. About */}
-              <section id="about" className="space-y-2">
+              <section id="about" className="space-y-3 pt-1">
                 <BlurFade delay={BLUR_FADE_DELAY * 3}>
-                  <h2 className="text-xl font-bold tracking-tight">About</h2>
+                  <div
+                    aria-hidden="true"
+                    className="hero-sheen-divider mb-5"
+                  />
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h2 className="text-xl font-bold tracking-tight">About</h2>
+                    <span
+                      aria-hidden="true"
+                      className="font-mono text-[11px] text-muted-foreground"
+                    >
+                      {DATA.hero.aboutPath}
+                    </span>
+                  </div>
                 </BlurFade>
                 <BlurFade delay={BLUR_FADE_DELAY * 4}>
                   <p className="text-pretty text-sm leading-relaxed text-muted-foreground">
