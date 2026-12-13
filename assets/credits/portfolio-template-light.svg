@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="148" viewBox="0 0 412 148" role="img" aria-labelledby="t-portfolio-template-light">
+  <title id="t-portfolio-template-light">SikandarJODD/portfolio-template — Base Template</title>
+  <defs>
+    <clipPath id="clip-portfolio-template-light">
+      <rect x="1" y="1" width="410" height="146" rx="10" ry="10"/>
+    </clipPath>
+    <radialGradient id="glow-portfolio-template-light" cx="12%" cy="0%" r="72%">
+      <stop offset="0%" stop-color="#286983" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#faf4ed" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sheen-portfolio-template-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#286983" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#286983" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#286983" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; }
+  </style>
+
+  <g clip-path="url(#clip-portfolio-template-light)">
+    <rect x="1" y="1" width="410" height="146" fill="#faf4ed"/>
+    <rect x="1" y="1" width="410" height="146" fill="url(#glow-portfolio-template-light)"/>
+    <line x1="1" y1="2" x2="411" y2="2" stroke="url(#sheen-portfolio-template-light)" stroke-width="1"/>
+  </g>
+
+  <rect x="1" y="1" width="410" height="146" rx="10" ry="10" fill="none" stroke="#907aa9" stroke-opacity="0.28" stroke-width="1"/>
+
+  <!-- Header -->
+  <circle cx="22" cy="25.5" r="4" fill="#286983"/>
+  <text x="34" y="29.5" class="mono" font-size="13" font-weight="700" fill="#575279">portfolio-template</text>
+  <text x="394" y="29" text-anchor="end" class="mono" font-size="10.5" fill="#286983">Template ↗</text>
+  <line x1="18" y1="43" x2="394" y2="43" stroke="#907aa9" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Description -->
+  <text x="18" y="63" class="sans" font-size="12" font-weight="400" fill="#6e6a86">Open-source portfolio template by SikandarJODD —</text>
+  <text x="18" y="80" class="sans" font-size="12" font-weight="400" fill="#6e6a86">serving as the structural baseline for sections,</text>
+  <text x="18" y="97" class="sans" font-size="12" font-weight="500" fill="#423e5c">resume timeline, blur-fade motion &amp; dock UI.</text>
+
+  <!-- Pills -->
+  <rect x="18.0" y="113" width="96.0" height="21" rx="5" ry="5" fill="#f2e9e1" stroke="#907aa9" stroke-opacity="0.24" stroke-width="1"/>
+  <text x="66.0" y="127" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#286983">SikandarJODD</text>
+  <rect x="121.0" y="113" width="57.0" height="21" rx="5" ry="5" fill="#f2e9e1" stroke="#907aa9" stroke-opacity="0.24" stroke-width="1"/>
+  <text x="149.5" y="127" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#795b9e">Layout</text>
+  <rect x="185.0" y="113" width="63.5" height="21" rx="5" ry="5" fill="#f2e9e1" stroke="#907aa9" stroke-opacity="0.24" stroke-width="1"/>
+  <text x="216.8" y="127" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#b4637a">Dock UI</text>
+</svg>
