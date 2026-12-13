@@ -68,6 +68,19 @@ export interface SocialLink {
   url: string;
 }
 
+export interface HeroMeta {
+  sectionIndex: string;
+  workspacePath: string;
+  locationShort: string;
+  statusLabel: string;
+  promptUser: string;
+  promptBranch: string;
+  promptPath: string;
+  affiliation: string;
+  handle: string;
+  aboutPath: string;
+}
+
 export interface ResumeData {
   fullName: string;
   name: string;
@@ -77,6 +90,7 @@ export interface ResumeData {
   location: string;
   tagline: string;
   about: string;
+  hero: HeroMeta;
   skills: readonly string[];
   work: readonly WorkItem[];
   education: readonly EducationItem[];
@@ -94,7 +108,7 @@ export interface ResumeData {
 export const DATA: ResumeData = {
   fullName: 'Guilherme Eduardo de Deus Oliveira',
   name: 'Guilherme Eduardo',
-  greeting: "Hi, I'm Guilherme 👋",
+  greeting: "Hi, I'm Guilherme",
   initials: 'GE',
   avatarUrl: 'https://avatars.githubusercontent.com/u/172220963?v=4',
   location: 'Anápolis, GO — Brazil',
@@ -102,6 +116,18 @@ export const DATA: ResumeData = {
     'Software Engineer · Backend, Architecture & System Design. Building reliable systems in Kotlin, Java, and TypeScript.',
   about:
     'Information Systems undergraduate at UEG and Software Engineering Intern at Visagio, designing and shipping backend and full-stack systems in Kotlin, Java, and TypeScript with a focus on software architecture, system design, and cloud delivery on Microsoft Azure. I sharpen algorithms daily in C++ (LeetCode / Codeforces) and bring a security-by-design mindset backed by the Google Cybersecurity Professional certificate.',
+  hero: {
+    sectionIndex: '01',
+    workspacePath: '~/portfolio',
+    locationShort: 'Anápolis, BR',
+    statusLabel: 'open to swe',
+    promptUser: 'gui',
+    promptBranch: 'main',
+    promptPath: '~/whoami',
+    affiliation: 'UEG · Visagio',
+    handle: '@httpSnooow',
+    aboutPath: '~/about.md',
+  },
   skills: [
     'Kotlin',
     'Java',

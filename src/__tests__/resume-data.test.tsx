@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { render } from '@testing-library/react';
 import { DATA } from '@/data/resume';
@@ -54,6 +56,41 @@ describe('DATA integrity & privacy', () => {
     expect(DATA.certifications[2].verifyUrl).toBe('https://cert.efset.org/pt/V2kzaU');
     expect(DATA.certifications[2].summary).toBe(
       'Verified C1 Advanced English proficiency.'
+    );
+  });
+
+  it('defines emoji-free greeting and complete hero ricing metadata', () => {
+    expect(DATA.greeting).toBe("Hi, I'm Guilherme");
+    expect(DATA.hero).toEqual({
+      sectionIndex: '01',
+      workspacePath: '~/portfolio',
+      locationShort: 'Anápolis, BR',
+      statusLabel: 'open to swe',
+      promptUser: 'gui',
+      promptBranch: 'main',
+      promptPath: '~/whoami',
+      affiliation: 'UEG · Visagio',
+      handle: '@httpSnooow',
+      aboutPath: '~/about.md',
+    });
+
+    const openingText = [
+      DATA.greeting,
+      DATA.tagline,
+      DATA.about,
+      ...Object.values(DATA.hero),
+    ].join(' ');
+    expect(openingText).not.toMatch(/\p{Extended_Pictographic}/u);
+  });
+
+  it('declares non-breaking hero ricing CSS tokens and reduced-motion cursor guard in index.css', () => {
+    const css = fs.readFileSync(path.resolve(process.cwd(), 'src/index.css'), 'utf-8');
+    expect(css).toContain('--accent-nebula-rose: #bea3c7;');
+    expect(css).toContain('--accent-pine: #31748f;');
+    expect(css).toContain('.hero-cursor');
+    expect(css).toContain('.hero-sheen-divider');
+    expect(css).toMatch(
+      /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*\.hero-cursor[\s\S]*animation:\s*none/
     );
   });
 });

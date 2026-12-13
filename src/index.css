@@ -20,6 +20,12 @@
   --accent-gold: #ea9d34;
   --accent-rose: #b4637a;
   --accent-rose-text: #9e4a63;
+  --accent-pine: #286983;
+  --accent-nebula-rose: #795b9e;
+  --accent-swatch-rose: #d7827e;
+  --hero-sheen: rgba(144, 122, 169, 0.32);
+  --hero-glow-iris: rgba(144, 122, 169, 0.14);
+  --hero-glow-foam: rgba(86, 148, 159, 0.1);
   --border: rgba(144, 122, 169, 0.24);
   --ring: #795b9e;
   --ascii-surface: #13111c;
@@ -46,6 +52,12 @@
   --accent-gold: #f6c177;
   --accent-rose: #eb6f92;
   --accent-rose-text: #eb6f92;
+  --accent-pine: #31748f;
+  --accent-nebula-rose: #bea3c7;
+  --accent-swatch-rose: #bea3c7;
+  --hero-sheen: rgba(190, 163, 199, 0.28);
+  --hero-glow-iris: rgba(196, 167, 231, 0.14);
+  --hero-glow-foam: rgba(156, 207, 216, 0.08);
   --border: rgba(190, 163, 199, 0.2);
   --ring: #c4a7e7;
   --ascii-surface: #0e0c14;
@@ -70,6 +82,9 @@
   --color-accent-foam: var(--accent-foam);
   --color-accent-gold: var(--accent-gold);
   --color-accent-rose: var(--accent-rose);
+  --color-accent-pine: var(--accent-pine);
+  --color-accent-nebula-rose: var(--accent-nebula-rose);
+  --color-accent-swatch-rose: var(--accent-swatch-rose);
   --color-border: var(--border);
   --color-ring: var(--ring);
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -108,5 +123,32 @@
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
+  }
+}
+
+@keyframes hero-cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.12;
+  }
+}
+
+.hero-cursor {
+  animation: hero-cursor-blink 1.15s steps(2, start) infinite;
+}
+
+.hero-sheen-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--hero-sheen), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cursor {
+    animation: none;
+    opacity: 1;
   }
 }
